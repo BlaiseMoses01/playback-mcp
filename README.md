@@ -124,7 +124,8 @@ Time inputs are forgiving: `"90"`, `"1:30"`, `"1m30s"`, `"1:02:03"`; speeds acce
 The extension only reads and writes the `<video>` element's own properties — `currentTime`,
 `playbackRate`, `volume`, play/pause. It never clicks UI, never scrapes, and never automates
 navigation beyond opening a watch URL. Everything runs on `127.0.0.1`; your library lives in
-a local SQLite file and nothing is sent to any external server.
+a local SQLite file. The only network call is the server fetching captions from YouTube;
+nothing is sent to any other server.
 
 ## Privacy Policy
 
