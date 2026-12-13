@@ -9,13 +9,13 @@
     "subfolder": "server"
   },
   "websiteUrl": "https://blaisemoses01.github.io/playback-mcp/",
-  "version": "0.2.8",
+  "version": "0.3.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "playback-mcp",
-      "version": "0.2.8",
+      "version": "0.3.0",
       "transport": {
         "type": "stdio"
       },
