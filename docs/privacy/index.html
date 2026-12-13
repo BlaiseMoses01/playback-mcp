@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Playback MCP</title>
+    <meta
+      name="description"
+      content="Playback MCP privacy policy: what the MCP server and Chrome extension store, where, and the one network request they make."
+    />
+    <meta name="theme-color" content="#4338CA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Privacy Policy — Playback MCP" />
+    <meta
+      property="og:description"
+      content="Your library stays on your machine. The only outside request is the caption fetch from YouTube."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/BlaiseMoses01/playback-mcp/main/assets/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='70' y='138' width='372' height='298' rx='58' fill='%234338CA'/%3E%3Crect x='116' y='186' width='280' height='202' rx='34' fill='%23111119'/%3E%3Cpath d='M212 232 L212 342 L312 287 Z' fill='%23FF5A52'/%3E%3C/svg%3E"
+    />
+
+    <style>
+      :root {
+        --indigo: #5a5eea;
+        --indigo-deep: #3f37b5;
+        --indigo-ink: #4338ca;
+        --red: #ff5a52;
+
+        --bg: #f7f7fb;
+        --bg-elev: #ffffff;
+        --surface: #ffffff;
+        --border: #e5e5ef;
+        --text: #16161d;
+        --text-muted: #5b5b6b;
+        --shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 8px 24px rgba(20, 20, 40, 0.06);
+        --link: var(--indigo-ink);
+
+        /* diagram-specific, theme-swapped below */
+        --node-bg: #ffffff;
+        --node-stroke: #d9d9e6;
+        --edge: #b9b9cc;
+        --edge-label: #6b6b80;
+        --canvas: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0b12;
+          --bg-elev: #12121c;
+          --surface: #14141f;
+          --border: #2a2a3c;
+          --text: #ececf4;
+          --text-muted: #a3a3b8;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+          --link: var(--indigo);
+
+          --node-bg: #171724;
+          --node-stroke: #33334a;
+          --edge: #3a3a52;
+          --edge-label: #9a9ab5;
+          --canvas: #0e0e17;
+        }
+      }
+
+      /* Explicit theme override (the 🌙/☀️ toggle); must win over the media query. */
+      :root[data-theme='dark'] {
+        --bg: #0b0b12;
+        --bg-elev: #12121c;
+        --surface: #14141f;
+        --border: #2a2a3c;
+        --text: #ececf4;
+        --text-muted: #a3a3b8;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+        --link: var(--indigo);
+        --node-bg: #171724;
+        --node-stroke: #33334a;
+        --edge: #3a3a52;
+        --edge-label: #9a9ab5;
+        --canvas: #0e0e17;
+        color-scheme: dark;
+      }
+      :root[data-theme='light'] {
+        --bg: #f7f7fb;
+        --bg-elev: #ffffff;
+        --surface: #ffffff;
+        --border: #e5e5ef;
+        --text: #16161d;
+        --text-muted: #5b5b6b;
+        --shadow: 0 1px 2px rgba(20, 20, 40, 0.04), 0 8px 24px rgba(20, 20, 40, 0.06);
+        --link: var(--indigo-ink);
+        --node-bg: #ffffff;
+        --node-stroke: #d9d9e6;
+        --edge: #b9b9cc;
+        --edge-label: #6b6b80;
+        --canvas: #ffffff;
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      code {
+        font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+        background: color-mix(in srgb, var(--indigo) 12%, transparent);
+        padding: 1px 6px;
+        border-radius: 6px;
+        font-size: 0.86em;
+      }
+
+      header.nav {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-elev);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .brand:hover {
+        text-decoration: none;
+      }
+      .brand svg {
+        width: 26px;
+        height: 26px;
+      }
+      .back {
+        font-size: 0.94rem;
+        color: var(--text-muted);
+      }
+      .nav-side {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .theme-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        cursor: pointer;
+        font-size: 0.95rem;
+        line-height: 1;
+      }
+      .theme-btn:hover {
+        border-color: var(--indigo);
+      }
+
+      .page-head {
+        text-align: center;
+        padding: 56px 0 12px;
+      }
+      .page-head .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--link);
+      }
+      .page-head h1 {
+        font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+        letter-spacing: -0.02em;
+        margin: 8px 0 12px;
+      }
+      .page-head p {
+        color: var(--text-muted);
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      .policy {
+        max-width: 720px;
+        margin: 24px auto 64px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 8px 32px 28px;
+      }
+      .policy h2 {
+        font-size: 1.15rem;
+        margin: 28px 0 8px;
+      }
+      .policy p,
+      .policy li {
+        color: var(--text-muted);
+      }
+      .policy ul {
+        padding-left: 1.2em;
+      }
+      .policy code {
+        color: var(--text);
+      }
+      .updated {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../">
+          <svg viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <linearGradient id="navg" x1="0" y1="0.2" x2="0" y2="0.95">
+                <stop offset="0" stop-color="#5A5EEA" />
+                <stop offset="1" stop-color="#3F37B5" />
+              </linearGradient>
+            </defs>
+            <polyline
+              points="256,140 256,98 296,72"
+              fill="none"
+              stroke="#4338CA"
+              stroke-width="16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="296" cy="68" r="16" fill="#FF5A52" />
+            <rect x="70" y="138" width="372" height="298" rx="58" fill="url(#navg)" />
+            <rect x="116" y="186" width="280" height="202" rx="34" fill="#111119" />
+            <path d="M212 232 L212 342 L312 287 Z" fill="#FF5A52" />
+          </svg>
+          Playback MCP
+        </a>
+        <span class="nav-side">
+          <a class="back" href="../">← Back to home</a>
+          <button
+            class="theme-btn"
+            type="button"
+            aria-label="Toggle light or dark theme"
+            title="Toggle theme"
+          >
+            &#127769;
+          </button>
+        </span>
+      </div>
+    </header>
+
+    <div class="page-head">
+      <div class="wrap">
+        <div class="eyebrow">Privacy Policy</div>
+        <h1>Your library stays on your machine</h1>
+        <p>
+          Playback MCP runs locally. The author runs no server, and nothing you do with it is sent
+          to the author.
+        </p>
+        <div class="updated">Last updated: 13 December 2026</div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <article class="policy">
+        <p>
+          This policy covers the <code>playback-mcp</code> npm package (the MCP server and its
+          broker) and the Playback MCP Chrome extension.
+        </p>
+
+        <h2>Data collection</h2>
+        <p>
+          Playback MCP collects no personal data. There are no accounts, no analytics, no telemetry,
+          and no crash reporting. Nothing is sent to the author or to any server the author runs.
+        </p>
+
+        <h2>How data is used and stored</h2>
+        <ul>
+          <li>
+            <strong>Video library.</strong> Videos you save, their titles, and the timestamps you
+            save are stored in a local SQLite file, <code>library.db</code>, on your computer. It is
+            used only to answer your agent's tool calls.
+          </li>
+          <li>
+            Its default location is <code>~/.local/share/playback-mcp</code> on Linux (respects
+            <code>XDG_DATA_HOME</code>), <code>~/Library/Application Support/playback-mcp</code> on
+            macOS, and <code>%APPDATA%\playback-mcp</code> on Windows. You can move it with the
+            <code>PLAYBACK_MCP_DATA_DIR</code> environment variable.
+          </li>
+          <li>
+            <strong>Extension.</strong> The extension keeps only a map of which YouTube tab belongs
+            to which agent session, in Chrome's session storage, which Chrome clears when the
+            browser closes. It reads and sets the page's <code>&lt;video&gt;</code> element (time,
+            speed, volume, play and pause) and the current video's ID and title. It does not read
+            your YouTube account, history, comments, or any other site.
+          </li>
+          <li>
+            The server, broker, and extension talk to each other over a WebSocket on
+            <code>127.0.0.1</code> (port 8765 by default). Web pages are blocked from connecting.
+          </li>
+        </ul>
+
+        <h2>Third-party sharing</h2>
+        <p>
+          The only request that leaves your machine is the caption fetch. When your agent calls
+          <code>get_transcript</code> or <code>search_transcript</code>, the local server asks
+          YouTube (<code>www.youtube.com</code>) for that video's captions, sending the video ID.
+          YouTube's own privacy policy applies to that request. Nothing is sent to any other third
+          party, and nothing is sold or shared.
+        </p>
+        <p>
+          Your MCP client (for example Claude Code, Codex, or Cursor) sees the tool results, as it
+          does for any tool. How that client handles data is covered by its own policy.
+        </p>
+
+        <h2>Retention</h2>
+        <p>
+          Your library stays until you delete it. Use <code>delete_timestamp</code> to remove a
+          timestamp, or delete <code>library.db</code> to remove everything. Uninstalling the
+          extension removes its session data.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions or concerns: open an issue at
+          <a href="https://github.com/BlaiseMoses01/playback-mcp/issues"
+            >github.com/BlaiseMoses01/playback-mcp/issues</a
+          >. Report security issues as described in
+          <a href="https://github.com/BlaiseMoses01/playback-mcp/blob/main/SECURITY.md"
+            >SECURITY.md</a
+          >.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          Changes to this policy are recorded in the project's
+          <a href="https://github.com/BlaiseMoses01/playback-mcp/blob/main/CHANGELOG.md"
+            >changelog</a
+          >
+          and the date above is updated.
+        </p>
+      </article>
+    </div>
+
+    <script>
+      // Light/dark toggle — shared with the rest of the site via the same localStorage key.
+      (function () {
+        const themeBtn = document.querySelector('.theme-btn');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const isDark = () => {
+          const forced = document.documentElement.getAttribute('data-theme');
+          return forced ? forced === 'dark' : prefersDark.matches;
+        };
+        const syncThemeIcon = () => {
+          if (themeBtn) themeBtn.textContent = isDark() ? '☀️' : '\u{1F319}';
+        };
+        try {
+          const saved = localStorage.getItem('pmcp-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch {}
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const next = isDark() ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('pmcp-theme', next);
+            } catch {}
+            syncThemeIcon();
+          });
+        }
+        prefersDark.addEventListener('change', syncThemeIcon);
+        syncThemeIcon();
+      })();
+    </script>
+
+    <footer>
+      <div class="wrap">
+        <a href="../">← Playback MCP home</a> ·
+        <a href="https://github.com/BlaiseMoses01/playback-mcp">GitHub</a> ·
+        <a
+          href="https://chromewebstore.google.com/detail/playback-mcp/nggfclklnclpmoclihggncjhccbecbed"
+          >Chrome Web Store</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

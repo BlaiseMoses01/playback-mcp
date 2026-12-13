@@ -59,6 +59,14 @@ export function registerTranscriptTools(server: McpServer, bridge: Bridge): void
   server.registerTool(
     'get_transcript',
     {
+      title: 'Get transcript',
+      annotations: {
+        title: 'Get transcript',
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
       description:
         'Get the caption transcript of the currently open video as "[m:ss] text" lines. ' +
         'Long transcripts are truncated — pass start/end to window a range, or use search_transcript to find a topic.',
@@ -89,6 +97,14 @@ export function registerTranscriptTools(server: McpServer, bridge: Bridge): void
   server.registerTool(
     'search_transcript',
     {
+      title: 'Search transcript',
+      annotations: {
+        title: 'Search transcript',
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
       description:
         "Search the currently open video's transcript for a word or phrase (case-insensitive). " +
         'Returns matching moments with timestamps and surrounding context — pair with seek to jump to a topic.',
