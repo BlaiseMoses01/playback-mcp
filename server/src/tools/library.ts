@@ -9,6 +9,14 @@ export function registerLibraryTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'save_video',
     {
+      title: 'Save video to library',
+      annotations: {
+        title: 'Save video to library',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description:
         'Save a YouTube video to the library under a memorable title. Accepts any YouTube URL form. ' +
         'Upserts: saving the same video again just updates its title.',
@@ -30,6 +38,14 @@ export function registerLibraryTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'find_videos',
     {
+      title: 'Find saved videos',
+      annotations: {
+        title: 'Find saved videos',
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description:
         'Search the video library by title (case-insensitive substring). Omit query to list the 10 most recent videos.',
       inputSchema: { query: z.string().optional().describe('Title fragment, e.g. "stairway"') },
@@ -53,6 +69,14 @@ export function registerLibraryTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'open_video',
     {
+      title: 'Open video',
+      annotations: {
+        title: 'Open video',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description:
         'Open a video in the managed YouTube tab (reuses the existing tab). Accepts a saved title (fuzzy matched) or a raw YouTube URL. ' +
         'If multiple library entries match, returns the candidates instead of guessing.',
@@ -87,6 +111,14 @@ export function registerLibraryTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'save_timestamp',
     {
+      title: 'Save timestamp',
+      annotations: {
+        title: 'Save timestamp',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
       description:
         'Save a named timestamp on a video. Omit `time` to capture the CURRENT playback position ("save this spot as ..."). ' +
         'Provide `end_time` to make it a loopable section. Defaults to the currently open video; saving the same label overwrites it.',
@@ -136,6 +168,14 @@ export function registerLibraryTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'list_timestamps',
     {
+      title: 'List timestamps',
+      annotations: {
+        title: 'List timestamps',
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description:
         'List all saved timestamps/sections for a video. Defaults to the currently open video.',
       inputSchema: {
@@ -163,6 +203,14 @@ export function registerLibraryTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'delete_timestamp',
     {
+      title: 'Delete timestamp',
+      annotations: {
+        title: 'Delete timestamp',
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description: 'Delete a saved timestamp by label. Defaults to the currently open video.',
       inputSchema: {
         label: z.string(),
@@ -187,6 +235,14 @@ export function registerLibraryTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'get_state',
     {
+      title: 'Get player state',
+      annotations: {
+        title: 'Get player state',
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description:
         'Get the full current player state: video, position, speed, volume, pause, active loop, ad status. ' +
         'Works even when the extension is disconnected (reports that instead of failing).',

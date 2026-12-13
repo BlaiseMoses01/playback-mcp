@@ -124,7 +124,25 @@ Time inputs are forgiving: `"90"`, `"1:30"`, `"1m30s"`, `"1:02:03"`; speeds acce
 The extension only reads and writes the `<video>` element's own properties — `currentTime`,
 `playbackRate`, `volume`, play/pause. It never clicks UI, never scrapes, and never automates
 navigation beyond opening a watch URL. Everything runs on `127.0.0.1`; your library lives in
-a local SQLite file and nothing is sent to any external server.
+a local SQLite file. The only network call is the server fetching captions from YouTube;
+nothing is sent to any other server.
+
+## Privacy Policy
+
+Playback MCP collects no personal data: no accounts, analytics, or telemetry, and nothing is
+sent to the author.
+
+- **Usage and storage:** saved videos and timestamps live in a local SQLite file,
+  `library.db`, in the data directory listed under [Configuration](#configuration). The
+  extension keeps only its session-to-tab map in Chrome's session storage, which is cleared
+  when the browser closes.
+- **Third-party sharing:** the only request that leaves your machine is the caption fetch.
+  `get_transcript` and `search_transcript` ask YouTube for that video's captions, sending
+  the video ID. Nothing goes to any other server.
+- **Retention:** your library stays until you delete timestamps or `library.db`.
+- **Contact:** [open an issue](https://github.com/BlaiseMoses01/playback-mcp/issues).
+
+Full policy: <https://blaisemoses01.github.io/playback-mcp/privacy/>
 
 ## Configuration
 

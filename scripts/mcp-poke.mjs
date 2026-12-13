@@ -118,6 +118,20 @@ try {
   const tools = await A.rpc('tools/list');
   console.log('tools:', tools.result.tools.map((t) => t.name).join(', '));
 
+  // Listing quality: every tool must carry MCP annotations with a human title and a
+  // read-only/destructive hint, so clients and directories can show and gate it correctly.
+  const unannotated = tools.result.tools.filter(
+    (t) =>
+      !t.annotations?.title ||
+      (typeof t.annotations.readOnlyHint !== 'boolean' &&
+        typeof t.annotations.destructiveHint !== 'boolean'),
+  );
+  if (unannotated.length)
+    throw new Error(
+      `tools missing annotations (title + readOnlyHint/destructiveHint): ${unannotated.map((t) => t.name).join(', ')}`,
+    );
+  console.log(`\n=== [annotations] all ${tools.result.tools.length} tools annotated [ok] ===`);
+
   // Before the fake extension connects: video tools must fail fast with the offline hint (both servers).
   await A.call('get_state');
   await A.call('pause');
