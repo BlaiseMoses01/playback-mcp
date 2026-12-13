@@ -1,6 +1,6 @@
 {
   "name": "playback-mcp",
-  "version": "0.2.8",
+  "version": "0.3.0",
   "mcpName": "io.github.BlaiseMoses01/playback-mcp",
   "description": "MCP server that controls YouTube playback in your browser via the Playback MCP extension — play, seek, loop sections, save timestamps, build a video library",
   "license": "MIT",

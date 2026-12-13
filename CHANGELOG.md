@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
 ### Added
 
 - Official MCP Registry listing: `server.json` at the repo root, `mcpName` in the npm
@@ -185,7 +187,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   workflows; Dependabot for GitHub Actions and npm; husky + lint-staged pre-commit hooks.
 - Project docs: README, CONTRIBUTING, SECURITY, AGENTS/CLAUDE guidance, and a PR template.
 
-[Unreleased]: https://github.com/BlaiseMoses01/playback-mcp/compare/v0.2.8...HEAD
+[Unreleased]: https://github.com/BlaiseMoses01/playback-mcp/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/BlaiseMoses01/playback-mcp/releases/tag/v0.3.0
 [0.2.8]: https://github.com/BlaiseMoses01/playback-mcp/releases/tag/v0.2.8
 [0.2.7]: https://github.com/BlaiseMoses01/playback-mcp/releases/tag/v0.2.7
 [0.2.6]: https://github.com/BlaiseMoses01/playback-mcp/releases/tag/v0.2.6
