@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Official MCP Registry listing: `server.json` at the repo root, `mcpName` in the npm
+  package, and a publish step in the release workflow, so every release is published to
+  registry.modelcontextprotocol.io as `io.github.BlaiseMoses01/playback-mcp`.
+- `glama.json` so the Glama directory listing links to the maintainer account.
+- More npm keywords for discovery (`model-context-protocol`, `mcp-server`, `youtube-transcript`, and others).
+
 ## [0.2.8] - 2026-11-07
 
 ### Security

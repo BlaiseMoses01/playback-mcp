@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BlaiseMoses01/playback-mcp",
+  "title": "Playback MCP",
+  "description": "Control YouTube in your browser: loop, seek, sequence clips, search transcripts.",
+  "repository": {
+    "url": "https://github.com/BlaiseMoses01/playback-mcp",
+    "source": "github",
+    "subfolder": "server"
+  },
+  "websiteUrl": "https://blaisemoses01.github.io/playback-mcp/",
+  "version": "0.2.8",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "playback-mcp",
+      "version": "0.2.8",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "YT_BRIDGE_PORT",
+          "description": "WebSocket port to the browser extension (default 8765; the Chrome Web Store build uses 8765)",
+          "isRequired": false,
+          "default": "8765"
+        },
+        {
+          "name": "PLAYBACK_MCP_DATA_DIR",
+          "description": "Directory for the local library.db (defaults to the per-user app data directory)",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
