@@ -17,6 +17,10 @@ updates:
       codeql:
         patterns:
           - 'github/codeql-action*'
+      # Everything else lands as one PR per run instead of one per action.
+      actions:
+        patterns:
+          - '*'
 
   # Node deps via the pnpm workspace. A single root pnpm-lock.yaml covers both
   # workspaces (server + extension), so one entry at "/" updates the whole tree.
@@ -34,3 +38,21 @@ updates:
         patterns:
           - 'typescript-eslint'
           - '@typescript-eslint/*'
+      # Catch-alls (first matching group wins, so typescript-eslint stays separate).
+      # Minor/patch bumps are batched by dependency type; majors still get their
+      # own PR so a breaking change is reviewed on its own.
+      npm-development:
+        dependency-type: 'development'
+        update-types:
+          - 'minor'
+          - 'patch'
+      npm-production:
+        dependency-type: 'production'
+        update-types:
+          - 'minor'
+          - 'patch'
+      # Security fixes (including transitive lockfile-only ones) as a single PR.
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
