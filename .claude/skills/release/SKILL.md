@@ -25,6 +25,12 @@ additions bump the minor (`0.1.0` → `0.2.0`), fixes bump the patch.
   confirm none were missed):
   - `"version"` in `server/package.json`
   - `"version"` in `extension/manifest.json` (what `chrome://extensions` shows)
+  - `"version"` **and** `packages[0].version` in the repo-root `server.json` (MCP
+    Registry metadata). `server/src/registry-metadata.test.ts` fails if these drift
+    from `server/package.json`.
+  - `"version"` in `plugin/.claude-plugin/plugin.json` **and** the pinned
+    `playback-mcp@X.Y.Z` in `plugin/.mcp.json` (Claude Code plugin). The same test file
+    fails if either drifts.
 
   The `McpServer` version reported over MCP is no longer hardcoded — `server/src/index.ts`
   reads `pkg.version` at startup, so it tracks `server/package.json` automatically. And
@@ -61,6 +67,9 @@ This creates the tag and triggers `publish.yml`:
 - `pnpm --filter playback-mcp publish --provenance --access public --no-git-checks`
   (needs `NPM_TOKEN` secret; `--no-git-checks` because `prepack` copies README/LICENSE
   into `server/` and dirties the tree)
+- publishes `server.json` to the official MCP Registry via `mcp-publisher login
+github-oidc` + `mcp-publisher publish` (no secret; uses the job's OIDC token). The
+  registry checks the new npm tarball's `mcpName`, so this step runs after npm.
 - builds the extension (`pnpm --filter @playback-mcp/extension run build`) and uploads
   `playback-mcp-extension-vX.Y.Z.zip` to the release
 
@@ -70,4 +79,6 @@ Confirm with the user before this step — it's the point of no return (real npm
 
 - `npm view playback-mcp version` shows the new version.
 - The release page has the extension zip attached.
+- The MCP Registry lists the new version:
+  `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.BlaiseMoses01/playback-mcp"`.
 - A clean `npm i -g playback-mcp` in an empty directory installs and runs.

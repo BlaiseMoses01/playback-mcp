@@ -74,7 +74,10 @@ the release ready there and merge it in.
 1. On `dev`, make sure everything you want in the release is in and CI is green.
 2. Bump the version everywhere it lives (semver; this project is pre-1.0, so
    backwards-compatible additions bump the minor version, e.g. `0.1.0` → `0.2.0`):
-   `server/package.json` and `extension/manifest.json`. The `McpServer` version
+   `server/package.json`, `extension/manifest.json`, and both `version` fields in the
+   repo-root `server.json` (MCP Registry metadata), plus the Claude Code plugin's
+   `version` in `plugin/.claude-plugin/plugin.json` and its pinned `playback-mcp@X.Y.Z` in
+   `plugin/.mcp.json` (a unit test fails if any of these drift). The `McpServer` version
    reported over MCP reads `pkg.version` from `server/package.json` at startup, so it
    tracks automatically, and `pnpm-lock.yaml` doesn't track the workspace version, so
    no lockfile refresh is needed. Grep for the old version string to confirm nothing
@@ -92,8 +95,10 @@ the release ready there and merge it in.
    ```
 7. Publishing the release triggers `publish.yml`: it runs the test suite, then
    `pnpm --filter playback-mcp publish --provenance --access public` (needs the
-   `NPM_TOKEN` repo secret), and separately builds the extension and uploads
+   `NPM_TOKEN` repo secret), then publishes `server.json` to the official MCP Registry
+   with `mcp-publisher` (GitHub OIDC, no secret), and separately builds the extension and uploads
    `playback-mcp-extension-vX.Y.Z.zip` to the release.
 8. Verify: `npm view playback-mcp version` shows the new version, the release page
-   has the extension zip attached, and a clean `npm i -g playback-mcp` in an empty
+   has the extension zip attached, the MCP Registry lists the new version
+   (`curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.BlaiseMoses01/playback-mcp"`), and a clean `npm i -g playback-mcp` in an empty
    directory installs and runs.

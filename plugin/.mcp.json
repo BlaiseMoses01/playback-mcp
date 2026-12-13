@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "playback-mcp": {
+      "command": "npx",
+      "args": ["-y", "playback-mcp@0.2.8"]
+    }
+  }
+}
