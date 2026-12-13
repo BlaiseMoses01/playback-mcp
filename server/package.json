@@ -1,6 +1,7 @@
 {
   "name": "playback-mcp",
   "version": "0.2.8",
+  "mcpName": "io.github.BlaiseMoses01/playback-mcp",
   "description": "MCP server that controls YouTube playback in your browser via the Playback MCP extension — play, seek, loop sections, save timestamps, build a video library",
   "license": "MIT",
   "author": "Blaise Moses <bamoses2001@gmail.com>",
@@ -32,7 +33,13 @@
     "playback",
     "loop",
     "claude",
-    "chrome-extension"
+    "chrome-extension",
+    "model-context-protocol",
+    "mcp-server",
+    "youtube-transcript",
+    "agent",
+    "codex",
+    "cursor"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

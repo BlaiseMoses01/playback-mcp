@@ -1,8 +1,9 @@
 name: Publish
 
-# On a published GitHub Release this (1) publishes the `playback-mcp` server to npm
-# and (2) builds the Chrome extension and attaches it as a `.zip` release asset.
-# Bump server/package.json's version and tag the release (vX.Y.Z) first; see
+# On a published GitHub Release this (1) publishes the `playback-mcp` server to npm,
+# (2) publishes server.json to the official MCP Registry, and (3) builds the Chrome extension and attaches it as a `.zip` release asset.
+# Bump the version (server/package.json, extension/manifest.json, and both versions in
+# server.json) and tag the release (vX.Y.Z) first; see
 # CONTRIBUTING / the release notes for the manual bump + tag flow.
 
 on:
@@ -53,6 +54,26 @@ jobs:
         run: pnpm --filter playback-mcp publish --provenance --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # List the release in the official MCP Registry (registry.modelcontextprotocol.io)
+      # from the repo-root server.json. The registry checks that the npm tarball just
+      # published carries a matching `mcpName`, so this must run after the npm publish.
+      # Auth is GitHub OIDC (the job's `id-token: write`), which grants the
+      # io.github.BlaiseMoses01/* namespace; no secret needed.
+      - name: Install mcp-publisher
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.27
+          MCP_PUBLISHER_SHA256: a3cf5c66cc4c3fedaff7734482a6b3d043c8a420c5fa2726768e5c6d71fdd48b
+        run: |
+          curl -fsSL -o mcp-publisher.tar.gz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${MCP_PUBLISHER_SHA256}  mcp-publisher.tar.gz" | sha256sum -c -
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+
+      - name: Publish to MCP Registry
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
 
   # Builds extension/dist and attaches it to the release as a load-unpacked zip.
   # Skipped on workflow_dispatch (no release to attach to). Note: the bundle bakes

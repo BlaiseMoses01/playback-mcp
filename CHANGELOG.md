@@ -9,10 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Official MCP Registry listing: `server.json` at the repo root, `mcpName` in the npm
+  package, and a publish step in the release workflow, so every release is published to
+  registry.modelcontextprotocol.io as `io.github.BlaiseMoses01/playback-mcp`.
+- `glama.json` so the Glama directory listing links to the maintainer account.
+- More npm keywords for discovery (`model-context-protocol`, `mcp-server`, `youtube-transcript`, and others).
 - MCP tool annotations on every tool: a human-readable `title` plus `readOnlyHint`,
   `destructiveHint`, `idempotentHint`, and `openWorldHint`, so clients can label tools and
   auto-approve read-only ones. The smoke test now fails if any tool is missing them.
 - A privacy policy, in the README and at `docs/privacy/`, linked from the site footer.
+
 ### Changed
 
 - Website now describes only shipped features.
