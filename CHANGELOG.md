@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- MCP tool annotations on every tool: a human-readable `title` plus `readOnlyHint`,
+  `destructiveHint`, `idempotentHint`, and `openWorldHint`, so clients can label tools and
+  auto-approve read-only ones. The smoke test now fails if any tool is missing them.
+- A privacy policy, in the README and at `docs/privacy/`, linked from the site footer.
 ### Changed
 
 - Website now describes only shipped features.

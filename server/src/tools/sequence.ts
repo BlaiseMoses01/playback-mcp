@@ -9,6 +9,14 @@ export function registerSequenceTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'play_sequence',
     {
+      title: 'Play clip sequence',
+      annotations: {
+        title: 'Play clip sequence',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
       description:
         'Play a list of clips back-to-back, jumping over the gaps between them — e.g. a ' +
         '"power user tour" of just the moments that matter, skipping the talk in between. ' +
@@ -54,6 +62,14 @@ export function registerSequenceTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'stop_sequence',
     {
+      title: 'Stop clip sequence',
+      annotations: {
+        title: 'Stop clip sequence',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description: 'Cancel the active clip sequence (playback pauses).',
       inputSchema: {},
     },

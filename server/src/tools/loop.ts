@@ -10,6 +10,14 @@ export function registerLoopTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'loop_section',
     {
+      title: 'Loop a section',
+      annotations: {
+        title: 'Loop a section',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
       description:
         'Loop a section of the current video N times, optionally at a different speed each pass (e.g. speeds=[0.5,0.75,1.0]). ' +
         'Give either `label` (a saved section, or a "...start"/"...end" timestamp pair) or explicit `start`+`end`. ' +
@@ -89,6 +97,14 @@ export function registerLoopTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'stop_loop',
     {
+      title: 'Stop loop',
+      annotations: {
+        title: 'Stop loop',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description: 'Cancel the active loop (playback pauses and the pre-loop speed is restored).',
       inputSchema: {},
     },
