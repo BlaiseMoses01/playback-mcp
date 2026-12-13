@@ -30,6 +30,14 @@ export function registerPlaybackTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'play',
     {
+      title: 'Play video',
+      annotations: {
+        title: 'Play video',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
       description:
         'Resume playback, optionally from a position. `from` accepts a time ("1:30", "90", "1m30s") or a saved timestamp label ("intro solo start").',
       inputSchema: {
@@ -51,7 +59,18 @@ export function registerPlaybackTools(server: McpServer, bridge: Bridge): void {
 
   server.registerTool(
     'pause',
-    { description: 'Pause video playback.', inputSchema: {} },
+    {
+      title: 'Pause video',
+      annotations: {
+        title: 'Pause video',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+      description: 'Pause video playback.',
+      inputSchema: {},
+    },
     handler(async () => {
       const state = await bridge.send('pause');
       return ok(`Paused at ${formatTime(state.currentTime)}.`);
@@ -61,6 +80,14 @@ export function registerPlaybackTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'seek',
     {
+      title: 'Seek to time',
+      annotations: {
+        title: 'Seek to time',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description:
         'Jump to a position without changing play/pause state. Accepts a time or a saved timestamp label.',
       inputSchema: {
@@ -79,6 +106,14 @@ export function registerPlaybackTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'set_speed',
     {
+      title: 'Set playback speed',
+      annotations: {
+        title: 'Set playback speed',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
       description:
         'Set playback speed. Accepts 0.25–2.0, with or without an "x" suffix (e.g. "0.75x").',
       inputSchema: { rate: z.union([z.string(), z.number()]).describe('Playback rate, 0.25–2.0') },
@@ -93,6 +128,14 @@ export function registerPlaybackTools(server: McpServer, bridge: Bridge): void {
   server.registerTool(
     'set_volume',
     {
+      title: 'Set volume',
+      annotations: {
+        title: 'Set volume',
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
       description:
         'Set the video volume (the player element only, not system volume). Absolute 0–100, or relative "+10"/"-10".',
       inputSchema: {
