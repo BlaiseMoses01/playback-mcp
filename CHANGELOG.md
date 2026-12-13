@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   registry.modelcontextprotocol.io as `io.github.BlaiseMoses01/playback-mcp`.
 - `glama.json` so the Glama directory listing links to the maintainer account.
 - More npm keywords for discovery (`model-context-protocol`, `mcp-server`, `youtube-transcript`, and others).
+- Claude Code plugin in `plugin/` with a repo-root marketplace, so Claude Code users can
+  install with `/plugin marketplace add BlaiseMoses01/playback-mcp`. It runs the pinned npm
+  release with `npx` and adds a `youtube-practice` skill for loop and study sessions.
 - MCP tool annotations on every tool: a human-readable `title` plus `readOnlyHint`,
   `destructiveHint`, `idempotentHint`, and `openWorldHint`, so clients can label tools and
   auto-approve read-only ones. The smoke test now fails if any tool is missing them.

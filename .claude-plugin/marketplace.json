@@ -1,0 +1,17 @@
+{
+  "name": "playback-mcp",
+  "description": "Playback MCP: control YouTube playback in your browser from Claude Code.",
+  "owner": {
+    "name": "Blaise Moses",
+    "url": "https://github.com/BlaiseMoses01"
+  },
+  "plugins": [
+    {
+      "name": "playback-mcp",
+      "source": "./plugin",
+      "description": "Control YouTube in your real browser tab: A-B loops with speed ramps, clip sequences, saved timestamps, and transcript search.",
+      "category": "productivity",
+      "homepage": "https://blaisemoses01.github.io/playback-mcp/"
+    }
+  ]
+}
