@@ -28,6 +28,9 @@ additions bump the minor (`0.1.0` → `0.2.0`), fixes bump the patch.
   - `"version"` **and** `packages[0].version` in the repo-root `server.json` (MCP
     Registry metadata). `server/src/registry-metadata.test.ts` fails if these drift
     from `server/package.json`.
+  - `"version"` in `plugin/.claude-plugin/plugin.json` **and** the pinned
+    `playback-mcp@X.Y.Z` in `plugin/.mcp.json` (Claude Code plugin). The same test file
+    fails if either drifts.
 
   The `McpServer` version reported over MCP is no longer hardcoded — `server/src/index.ts`
   reads `pkg.version` at startup, so it tracks `server/package.json` automatically. And

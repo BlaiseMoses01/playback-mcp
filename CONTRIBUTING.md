@@ -75,7 +75,9 @@ the release ready there and merge it in.
 2. Bump the version everywhere it lives (semver; this project is pre-1.0, so
    backwards-compatible additions bump the minor version, e.g. `0.1.0` → `0.2.0`):
    `server/package.json`, `extension/manifest.json`, and both `version` fields in the
-   repo-root `server.json` (MCP Registry metadata; a unit test fails if they drift). The `McpServer` version
+   repo-root `server.json` (MCP Registry metadata), plus the Claude Code plugin's
+   `version` in `plugin/.claude-plugin/plugin.json` and its pinned `playback-mcp@X.Y.Z` in
+   `plugin/.mcp.json` (a unit test fails if any of these drift). The `McpServer` version
    reported over MCP reads `pkg.version` from `server/package.json` at startup, so it
    tracks automatically, and `pnpm-lock.yaml` doesn't track the workspace version, so
    no lockfile refresh is needed. Grep for the old version string to confirm nothing

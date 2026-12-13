@@ -96,6 +96,15 @@ The released way — no clone, no build. Requires **Node 24 LTS** (≥ 23.4; use
    { "mcpServers": { "playback-mcp": { "command": "playback-mcp" } } }
    ```
 
+   **Or install it as a Claude Code plugin.** This replaces steps 1 and 3 (you still need
+   the extension from step 2 and Node ≥ 23.4). The plugin runs the pinned npm release with
+   `npx` and adds a `youtube-practice` skill for loop and study sessions:
+
+   ```text
+   /plugin marketplace add BlaiseMoses01/playback-mcp
+   /plugin install playback-mcp@playback-mcp
+   ```
+
 4. **Open a YouTube video and ask** — _"pause it," "loop the chorus twice at 0.75×," "find
    where they mention hooks."_
 

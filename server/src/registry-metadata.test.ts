@@ -37,3 +37,34 @@ describe('server.json (MCP Registry metadata)', () => {
     expect(server.description.length).toBeLessThanOrEqual(100);
   });
 });
+
+// Guards the Claude Code plugin (plugin/) the same way. The plugin pins the exact npm
+// version it runs, because Anthropic's directory rejects an unpinned `npx` server.
+const plugin = readJson('../../plugin/.claude-plugin/plugin.json') as {
+  name: string;
+  version: string;
+};
+const pluginMcp = readJson('../../plugin/.mcp.json') as {
+  mcpServers: Record<string, { command: string; args: string[] }>;
+};
+const marketplace = readJson('../../.claude-plugin/marketplace.json') as {
+  plugins: { name: string; source: string }[];
+};
+
+describe('Claude Code plugin', () => {
+  it('has the same version as server/package.json', () => {
+    expect(plugin.version).toBe(pkg.version);
+  });
+
+  it('runs the exact npm release with npx', () => {
+    const server = pluginMcp.mcpServers['playback-mcp'];
+    expect(server).toBeDefined();
+    expect(server.command).toBe('npx');
+    expect(server.args).toContain(`${pkg.name}@${pkg.version}`);
+  });
+
+  it('is listed in the repo marketplace under the same name', () => {
+    const entry = marketplace.plugins.find((p) => p.name === plugin.name);
+    expect(entry?.source).toBe('./plugin');
+  });
+});

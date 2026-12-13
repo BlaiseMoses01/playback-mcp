@@ -1,0 +1,21 @@
+{
+  "name": "playback-mcp",
+  "displayName": "Playback MCP",
+  "description": "Control YouTube in your real browser tab from Claude: A-B loops with speed ramps, clip sequences, saved timestamps, and transcript search. Local-first, no API key. Requires the Playback MCP Chrome extension.",
+  "version": "0.2.8",
+  "author": {
+    "name": "Blaise Moses",
+    "url": "https://github.com/BlaiseMoses01"
+  },
+  "homepage": "https://blaisemoses01.github.io/playback-mcp/",
+  "repository": "https://github.com/BlaiseMoses01/playback-mcp",
+  "license": "MIT",
+  "keywords": ["youtube", "video", "playback", "transcript", "practice", "mcp"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/BlaiseMoses01/playback-mcp#readme",
+  "supportUrl": "https://github.com/BlaiseMoses01/playback-mcp/issues",
+  "privacyPolicyUrl": "https://blaisemoses01.github.io/playback-mcp/privacy/",
+  "network": {
+    "hosts": ["www.youtube.com", "registry.npmjs.org"]
+  }
+}
